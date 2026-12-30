@@ -129,6 +129,7 @@ export const en: Record<string, string> = {
   'startup.title': 'Performance',
   'startup.tab.startup': 'Startup',
   'startup.tab.process': 'Processes',
+  'startup.tab.background': 'Background Scan',
   'startup.loading': 'Loading…',
   'startup.enabled': 'Enabled',
   'startup.disabled': 'Disabled',

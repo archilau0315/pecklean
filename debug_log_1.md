@@ -452,3 +452,10 @@
 - 模块：package.json
 - 变更简述：版本号 2.0.0 -> 2.0.1（fix: robocopy /MIR 卡死回收站清理）
 - 备注：补丁版本
+
+## 54
+
+- 时间：2026-12-30
+- 模块：core/processScan.ts、ipc.ts、preload/index.ts、shared/types.ts、pages/Startup.tsx、i18n/zh.ts、i18n/en.ts
+- 变更简述：新增后台进程扫描引擎。PowerShell 枚举所有进程（名称/PID/内存/窗口标题/路径），按名称分组，自动分类（系统关键/可安全关闭/重复/用户应用）。Startup 页加第三个 Tab「后台扫描」，可勾选 PID 批量关闭。9 条单元测试覆盖 classify 分类逻辑。
+- 备注：现代多进程应用（浏览器/编辑器 GPU/网络进程）不算"重复残留"，只标 SAFE_KILL 内置白名单（升级器/广告组件）为可关；避免误杀用户正在用的应用

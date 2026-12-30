@@ -25,6 +25,8 @@ const api = {
   startupToggle: (id: string, enable: boolean, lang: string) => ipcRenderer.invoke('startup:toggle', id, enable, lang),
   processList: () => ipcRenderer.invoke('process:list'),
   processKill: (pid: number, lang: string) => ipcRenderer.invoke('process:kill', pid, lang),
+  processScanBackground: () => ipcRenderer.invoke('process:scanBackground'),
+  processKillPids: (pids: number[]) => ipcRenderer.invoke('process:killPids', pids),
 
   bigRoots: () => ipcRenderer.invoke('files:bigRoots'),
   findBig: (roots: string[], minMB: number) => ipcRenderer.invoke('files:big', roots, minMB),

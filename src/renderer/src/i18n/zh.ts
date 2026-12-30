@@ -131,6 +131,7 @@ export const zh: Record<string, string> = {
   'startup.title': '电脑加速',
   'startup.tab.startup': '启动项',
   'startup.tab.process': '进程管理',
+  'startup.tab.background': '后台扫描',
   'startup.loading': '加载中…',
   'startup.enabled': '启用',
   'startup.disabled': '已禁用',

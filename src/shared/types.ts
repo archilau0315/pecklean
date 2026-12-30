@@ -46,6 +46,17 @@ export interface ProcessItem {
   memMB: number
 }
 
+/** 后台进程分组扫描结果 */
+export interface ProcGroupResult {
+  name: string
+  procs: { pid: number; memMB: number; windowTitle: string }[]
+  totalMemMB: number
+  isDuplicate: boolean
+  safeToKill: boolean
+  category: 'system' | 'safe-kill' | 'duplicate' | 'user-app'
+  reason: string
+}
+
 export interface PrivacyItem {
   id: string
   name: string

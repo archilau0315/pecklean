@@ -3,6 +3,7 @@ import { ipcMain, app, BrowserWindow, dialog } from 'electron'
 import { scanJunk, cleanJunk, cancelJunk, JUNK_IDS } from './core/junk'
 import { scanPrivacy, cleanPrivacy } from './core/privacy'
 import { listStartup, toggleStartup, listProcesses, killProcess } from './core/startup'
+import { scanBackground, killPids } from './core/processScan'
 import { findBigFiles, findDuplicates, deleteFiles, DEFAULT_BIG_ROOTS } from './core/files'
 import { listApps, uninstallApp, scanLeftovers, cleanLeftovers } from './core/uninstall'
 import { listPresets, listDrives as listMoveDrives, dirSize, defaultTarget, moveDirectory } from './core/move'
@@ -68,6 +69,8 @@ export function registerIpc(): void {
   ipcMain.handle('startup:toggle', (_e, id: string, enable: boolean, lang: Lang) => toggleStartup(id, enable, lang))
   ipcMain.handle('process:list', () => listProcesses())
   ipcMain.handle('process:kill', (_e, pid: number, lang: Lang) => killProcess(pid, lang))
+  ipcMain.handle('process:scanBackground', () => scanBackground())
+  ipcMain.handle('process:killPids', (_e, pids: number[]) => killPids(pids))
 
   // ── 大文件/重复文件 ──
   ipcMain.handle('files:bigRoots', () => DEFAULT_BIG_ROOTS)
